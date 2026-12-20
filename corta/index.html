@@ -890,21 +890,88 @@ section.inm,#ruta,#problema,#flujo,#ramas,#sistema,.fx-calc,.fx-gana,#packs .mtx
 .sec{padding:64px 0}
 @media(max-width:760px){.sec{padding:44px 0}.hero{padding-bottom:0}.hero .sub{display:none}}
 </style>
-<style>/* corta: boton gigante del System Trial */
-#trial{position:relative}
-#trial:not(.abierto)>.wrap,#trial:not(.abierto)>:not(.boton-trial){display:none!important}
-#trial>.wrap>.cap{display:none}
-.boton-trial{display:block;width:min(900px,calc(100% - 32px));margin:0 auto;padding:clamp(48px,9vw,96px) 20px;border-radius:32px;cursor:pointer;color:#efe9dd;text-align:center;
- background:linear-gradient(120deg,#e3121b2e,#ff6a1a24);border:2px solid #ff6a1a99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:btLate 1.6s ease-in-out infinite}
-.boton-trial small{display:block;font:600 clamp(14px,2vw,19px)/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance;opacity:.9;margin-bottom:18px}
+<style>/* corta: System Trial por fases */
+#trial{position:relative;padding:40px 0}
+#trial>.wrap,#trial:not(.abierto)>.et,#trial:not(.abierto)>.et-fin{display:none!important}
+#trial.abierto{padding:0 0 56px}
+#trial.abierto>.boton-trial{display:none}
+.boton-trial{display:block;width:min(900px,calc(100% - 32px));margin:0 auto;padding:clamp(48px,9vw,96px) 20px;border-radius:32px;cursor:pointer;color:#efe9dd;text-align:center;background:linear-gradient(120deg,#e3121b2e,#ff6a1a24);border:2px solid #ff6a1a99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:btLate 1.6s ease-in-out infinite}
+.boton-trial small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
 .boton-trial b{display:block;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,10vw,108px);line-height:1.02}
 .boton-trial span{display:inline-block;margin-top:18px;font:600 15px Inter,sans-serif;opacity:.85}
-#trial.abierto .boton-trial{display:none}
-.apaga-trial{display:block;margin:36px auto 0;padding:16px 28px;border-radius:99px;background:transparent;color:#efe9dd;border:1px solid #efe9dd66;font:600 15px Inter,sans-serif;cursor:pointer}
-#trial.abierto>.wrap{animation:btEntra .9s cubic-bezier(.16,1.3,.3,1) both}
+.et{height:calc(var(--alto,800px) * 5.2)}
+.et-fija{position:sticky;top:var(--tope,70px);height:var(--alto,800px);box-sizing:border-box;padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;max-width:1100px;margin:0 auto;font-family:Inter,sans-serif;color:#efe9dd}
+.et-barra{display:flex;justify-content:space-between;align-items:center}
+.et-fase{font:700 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff6a1a}
+.et-apaga{background:none;border:1px solid #efe9dd44;color:#efe9dd;border-radius:99px;padding:6px 12px;font:600 11px Inter,sans-serif;cursor:pointer}
+.et-tit{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(27px,4.6vw,56px);line-height:1.05;margin:8px 0 6px}
+.et-p{margin:0;font-size:clamp(13px,1.3vw,17px);line-height:1.45;color:#efe9ddcc;min-height:2.9em}
+.et-med{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px;margin-top:8px}
+.et-med span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.et-med b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1}
+.et-med i{grid-column:1/-1;height:6px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.et-med u{display:block;height:100%;width:4%;background:linear-gradient(90deg,#e3121b,#ff6a1a);transition:width .6s}
+.et-tel{flex:1;min-height:0;display:flex;justify-content:center;container-type:size}
+.x-ph{height:100cqh;width:min(100cqw,62cqh,360px);background:#000;border:6px solid #22252a;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px #0009;color:#fff}
+.x-ph-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px}
+.x-ph-top em{font-style:normal;font-size:9px;border:1px solid #fff5;border-radius:6px;padding:2px 6px}
+.x-ph-cuerpo{flex:1;min-height:0;display:flex;flex-direction:column;animation:phEntra .45s ease-out}
+.x-ph-nav{display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ffffff1f}
+.x-ph svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.x-cab{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:11px}
+.x-cab i{width:26px;height:26px;border-radius:50%;background:#111;border:2px solid #e1306c;display:grid;place-items:center;flex:none}
+.x-cab i img{width:78%;height:auto}
+.x-cab span{display:block;opacity:.6;font-size:9.5px}
+.x-vid{flex:1;min-height:0;position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#3a0b10,#111 55%,#402008)}
+.x-vid .x-logo{width:52%;max-width:170px;opacity:.95}
+.x-vid .x-ico{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+.x-vid .x-vistas{position:absolute;left:10px;top:8px;font:700 12px Inter,sans-serif;background:#0009;border-radius:8px;padding:4px 8px}
+.x-acc{display:flex;gap:13px;padding:7px 10px 3px;align-items:center}.x-acc .x-g{margin-left:auto}
+.x-acc .x-rojo{fill:#ff3040;stroke:#ff3040;animation:phLike .6s ease-out}
+.x-likes{padding:0 10px 7px;font-size:11px;font-weight:700}
+.x-tabs{display:flex;justify-content:center;gap:6px;align-items:center;padding:6px;font-size:11px;font-weight:700;border-bottom:2px solid #fff}
+.x-tabs svg{width:15px;height:15px}
+.x-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;align-content:start;overflow:hidden}
+.x-t{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#2b0a0e,#141414);display:grid;place-items:center;animation:phTile .4s ease-out both}
+.x-t svg{width:34%;height:auto;max-width:28px;opacity:.85}
+.x-t small{position:absolute;left:4px;bottom:3px;font:700 9.5px Inter,sans-serif;text-shadow:0 1px 3px #000}
+.x-t.x-poco{background:linear-gradient(160deg,#4a1418,#1b1212)}
+.x-t.x-mucho{background:linear-gradient(160deg,#b8430f,#3a1206)}
+.x-t.x-viral{background:linear-gradient(160deg,#ff6a1a,#e3121b);box-shadow:0 0 0 2px #fff inset;z-index:1}
+.x-t.x-cero{background:#17181b;opacity:.65}
+.x-grid.x-cien{grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);align-content:stretch;gap:1px}
+.x-grid.x-cien .x-t{aspect-ratio:auto;min-height:0}.x-grid.x-cien .x-t svg{width:42%}.x-grid.x-cien .x-t small{display:none}
+.x-ley{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;padding:6px;font-size:9.5px}
+.x-ley i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.et-pie{text-align:center}
+.et-puntos{display:flex;justify-content:center;gap:6px;margin-bottom:5px}
+.et-puntos button{width:8px;height:8px;border-radius:9px;border:0;padding:0;background:#ffffff33;cursor:pointer;transition:width .3s}
+.et-puntos button.on{width:22px;background:#ff6a1a}
+.et-pie small{display:block;font-size:9.5px;opacity:.6;line-height:1.35}
+.et-baja{display:block;font-size:11px;font-weight:600;margin-top:4px;padding-bottom:2px}
+.et-fin{text-align:center;padding:40px 16px 0}
+.et-fin p{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(26px,4vw,48px);line-height:1.1;margin:0 0 20px}
+.et-fin a{display:inline-block;padding:16px 30px;border-radius:99px;background:linear-gradient(90deg,#e3121b,#ff6a1a);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none}
+.apaga-trial{display:block;margin:18px auto 0;padding:14px 26px;border-radius:99px;background:transparent;color:#efe9dd;border:1px solid #efe9dd66;font:600 14px Inter,sans-serif;cursor:pointer}
+/* el boton flotante tapa el telefono: se esconde mientras se ven las fases */
+body.en-fases .flota-off{opacity:0!important;pointer-events:none!important}
+@media(min-width:900px){
+ .et-fija{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:56px;padding:28px 24px}
+ .et-txt{align-self:center}.et-tel{grid-column:2;grid-row:1/3}.et-pie{grid-column:1;text-align:left}.et-puntos{justify-content:flex-start}
+}
+.boom{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle,#fff 0,#ff6a1a 22%,#e3121b 45%,transparent 70%);animation:btBoom .85s ease-out forwards}
+.boom b{font-family:Anton,sans-serif;font-weight:400;color:#fff;font-size:clamp(70px,20vw,220px);text-shadow:0 6px 30px #0008}
 @keyframes btLate{0%,100%{opacity:.55;box-shadow:0 0 0 0 #ff6a1a00;transform:scale(1)}50%{opacity:1;box-shadow:0 0 60px 6px #ff6a1a66;transform:scale(1.015)}}
-@keyframes btEntra{from{opacity:0;transform:scale(.86) translateY(60px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.boton-trial,#trial.abierto>.wrap{animation:none}}
+@keyframes btBoom{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes phEntra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes phTile{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes phLike{40%{transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.boton-trial,.x-ph-cuerpo,.x-t,.x-acc .x-rojo{animation:none}.boom{display:none}}
+.x-grid.x-diez{grid-template-columns:repeat(4,1fr)}
+@media(min-width:900px){.x-ph{height:min(100cqh,660px);align-self:center}}
+.x-vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.x-vid .x-logo{width:46%;max-height:45%;object-fit:contain}
+.x-vid .x-ico{position:static;transform:none;width:38px;height:38px;flex:none}
 </style>
 </head>
 <body>
@@ -1148,7 +1215,24 @@ section.inm,#ruta,#problema,#flujo,#ramas,#sistema,.fx-calc,.fx-gana,#packs .mtx
 </section>
 
 <section class="sec" id="trial" data-cap="05 · Sistema Trial">
-<button type="button" class="boton-trial"><small>Multiplica tus visualizaciones con este sistema</small><b>Activa el<br>System Trial</b><span>Toca para encenderlo</span></button>
+<button type="button" class="boton-trial"><small>Multiplica tu comercial</small><b>Activa el<br>System Trial</b><span>Toca para encenderlo</span></button>
+<div class="et">
+ <div class="et-fija">
+  <div class="et-txt">
+   <div class="et-barra"><span class="et-fase"></span><button type="button" class="et-apaga">Apagar Trial</button></div>
+   <h3 class="et-tit"></h3><p class="et-p"></p>
+   <div class="et-med"><span>Intentos para pegar uno</span><b class="et-n">1</b><i><u></u></i></div>
+  </div>
+  <div class="et-tel" aria-hidden="true"><div class="x-ph">
+   <div class="x-ph-top"><b>tunegocio</b><em>Ejemplo</em></div>
+   <div class="x-ph-cuerpo"></div>
+   <div class="x-ph-nav"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+  </div></div>
+  <div class="et-pie"><div class="et-puntos"></div><small>Cifras de ejemplo, no son promesa de resultados. Tus variantes se definen en tu propuesta.</small><span class="et-baja">Desliza para la siguiente fase ↓</span></div>
+ </div>
+</div>
+<div class="et-fin"><p>Sin probar, no sabes cuál se iba a pegar.</p><a href="#elegir">Escoger mi pack</a><button type="button" class="apaga-trial">Desactivar el System Trial</button></div>
+
   <div class="wrap">
     <div class="cap"><span class="mono">Capítulo 05</span><i></i><span class="mono">Sistema Trial</span></div>
     <h2 class="sec-title" data-r>Enciende<br>el Trial</h2>
@@ -1221,7 +1305,6 @@ section.inm,#ruta,#problema,#flujo,#ramas,#sistema,.fx-calc,.fx-gana,#packs .mtx
       </div>
     </div>
   </div>
-<div class="wrap"><button type="button" class="apaga-trial">Desactivar el System Trial</button></div>
 </section>
 
 <section class="sec b2" id="comerciales" data-cap="06 · Comerciales">
@@ -2067,16 +2150,42 @@ window.addEventListener("load",inicio);inicio()})();
   addEventListener("scroll",function(){if(!espera){espera=true;requestAnimationFrame(mirar)}},{passive:true});
 })();
 </script>
-<script>/* corta: encender y apagar el System Trial */
-(function(){var sec=document.getElementById("trial"),b=sec.querySelector(".boton-trial"),sw=document.getElementById("sw");
-function on(){return sw.getAttribute("aria-checked")==="true"}
-function ajusta(){window.dispatchEvent(new Event("resize"));if(window.ScrollTrigger)ScrollTrigger.refresh()}
-function ir(){window.scrollTo(0,sec.getBoundingClientRect().top+window.scrollY-(innerWidth<=760?108:70))}
-function abre(){sec.classList.add("abierto");if(window.gsap)gsap.set(sec.querySelectorAll("[data-r]"),{opacity:1,y:0});ir();if(!on())sw.click();setTimeout(ajusta,950)}
-function cierra(){if(!sec.classList.contains("abierto"))return;sec.classList.remove("abierto");if(on())sw.click();ajusta();ir()}
-b.addEventListener("click",abre);
-sec.querySelector(".apaga-trial").addEventListener("click",cierra);
-sw.addEventListener("click",function(){if(!on())cierra()});
+<script>/* corta: System Trial por fases */
+(function(){var sec=document.getElementById("trial"),$=function(q){return sec.querySelector(q)};
+var et=$(".et"),cuerpo=$(".x-ph-cuerpo"),puntos=$(".et-puntos"),logo="../medios/img/movibes-logo.png",actual=-1;
+var I={play:'<svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>',like:'<svg viewBox="0 0 24 24" class="CL"><path d="M12 21C5 16 2 12 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5C22 12 19 16 12 21z"/></svg>',com:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5A9 9 0 0 1 21 12l0 0-1 8-5-1"/></svg>',env:'<svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z M22 3 10 13"/></svg>',gua:'<svg viewBox="0 0 24 24" class="x-g"><path d="M6 3h12v18l-6-5-6 5z"/></svg>'};
+function post(vistas,likes,rojo,sub){return '<div class="x-cab"><i><img src="'+logo+'" alt=""></i><div><b>tunegocio</b><span>'+sub+'</span></div></div><div class="x-vid"><img class="x-logo" src="'+logo+'" alt=""><span class="x-ico">'+I.play+'</span><span class="x-vistas">▶ <b class="x-cuenta">'+vistas+'</b></span></div><div class="x-acc">'+I.like.replace("CL",rojo?"x-rojo":"")+I.com+I.env+I.gua+'</div><div class="x-likes">'+likes+'</div>'}
+function tile(k,txt,d){return '<div class="x-t x-'+k+'" style="animation-delay:'+d+'ms">'+I.play+'<small>▶ '+txt+'</small></div>'}
+function tabs(t){return '<div class="x-tabs">'+I.play+t+'</div>'}
+function grid(lista){return '<div class="x-grid'+(lista.length>9?" x-diez":"")+'">'+lista.map(function(v,i){return tile(v[0],v[1],i*60)}).join("")+'</div>'}
+function cien(){var h="",i,k;for(i=0;i<100;i++){k=i===47?"viral":(i*37%100<32?"cero":(i*37%100<84?"poco":"mucho"));h+=tile(k,"",i*6)}return '<div class="x-grid x-cien">'+h+'</div><div class="x-ley"><span><i style="background:#2b2d31"></i>Sin reproducciones</span><span><i style="background:#5a1a1f"></i>Pocas</span><span><i style="background:#b8430f"></i>Muchas</span><span><i style="background:#ff6a1a;box-shadow:0 0 0 1px #fff"></i>La que se pegó</span></div>'}
+var F=[
+ {f:"El comercial",t:"Publicas una sola vez",p:"Un video, un intento. Si no engancha, ahí se quedó.",n:1,w:4,h:function(){return post("214","12 Me gusta",false,"Publicación única")}},
+ {f:"Trial encendido",t:"Con 6 variantes",p:"El mismo comercial en 6 versiones. Se muestran a personas que todavía no te siguen.",n:6,w:18,h:function(){return tabs("Reels de prueba")+grid([["poco","96"],["cero","0"],["poco","310"],["poco","47"],["mucho","1.240"],["cero","8"]])}},
+ {f:"Más pruebas",t:"Con 10 variantes",p:"Más ganchos, más textos, más portadas. Unas no suben, otras empiezan a moverse.",n:10,w:32,h:function(){return tabs("Reels de prueba")+grid([["poco","96"],["cero","0"],["poco","310"],["poco","47"],["mucho","1.240"],["cero","8"],["poco","152"],["mucho","3.870"],["cero","0"],["mucho","8.900"]])}},
+ {f:"A gran escala",t:"Con 100 variantes",p:"100 oportunidades de dar con la que conecta. Muchas se quedan quietas: para eso se prueba.",n:100,w:100,h:function(){return tabs("100 reels de prueba")+cien()}},
+ {f:"La oportunidad",t:"Una se pega",p:"Entre todas las pruebas, una se dispara. Ahí está la oportunidad.",n:100,w:100,h:function(){return post("248.000","<span>18.400 Me gusta · 962 comentarios</span>",true,"Variante ganadora")},cuenta:248000},
+ {f:"La ganadora",t:"Va a tu perfil",p:"La que funcionó se comparte con tus seguidores. Y con lo aprendido, se arma la siguiente tanda.",n:100,w:100,h:function(){return '<div class="x-cab"><i><img src="'+logo+'" alt=""></i><div><b>Tu negocio</b><span>Escríbenos para pedir</span></div></div>'+tabs("Tu perfil")+grid([["viral","248.000"],["mucho","8.900"],["mucho","3.870"],["mucho","1.240"],["poco","310"],["poco","152"]])}}];
+F.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Fase "+(i+1));b.onclick=function(){window.scrollTo({top:arriba()+paso()*i+2,behavior:"smooth"})};puntos.appendChild(b)});
+function tope(){return innerWidth<=760?108:70}
+function mide(){sec.style.setProperty("--tope",tope()+"px");sec.style.setProperty("--alto",Math.max(520,innerHeight-tope())+"px")}
+function arriba(){return et.getBoundingClientRect().top+scrollY-tope()}
+function paso(){return (et.offsetHeight-$(".et-fija").offsetHeight)/(F.length-.5)}
+function flotante(){return Array.prototype.filter.call(document.querySelectorAll("body *"),function(e){return getComputedStyle(e).position==="fixed"&&/Activar mi pack/.test(e.textContent)&&e.offsetHeight<120})}
+var flot=null;
+function pinta(i){if(i===actual)return;actual=i;var x=F[i];
+ $(".et-fase").textContent="Fase "+(i+1)+" de "+F.length+" · "+x.f;$(".et-tit").textContent=x.t;$(".et-p").textContent=x.p;$(".et-n").textContent=x.n;$(".et-med u").style.width=x.w+"%";
+ cuerpo.style.animation="none";cuerpo.innerHTML=x.h();void cuerpo.offsetWidth;cuerpo.style.animation="";
+ Array.prototype.forEach.call(puntos.children,function(b,k){b.classList.toggle("on",k===i)});$(".et-baja").style.visibility=i===F.length-1?"hidden":"";
+ if(x.cuenta){var el=cuerpo.querySelector(".x-cuenta"),ini=performance.now();(function sube(t){if(actual!==i)return;var p=Math.min(1,((t||ini)-ini)/1400);el.textContent=Math.round(x.cuenta*p*p).toLocaleString("es-CO");if(p<1)requestAnimationFrame(sube)})()}}
+function mira(){if(!sec.classList.contains("abierto"))return;var r=et.getBoundingClientRect();pinta(Math.max(0,Math.min(F.length-1,Math.floor((tope()-r.top)/paso()))));
+ var dentro=r.top<innerHeight*.6&&r.bottom>innerHeight*.4;if(!flot)flot=flotante();flot.forEach(function(e){e.classList.add("flota-off")});document.body.classList.toggle("en-fases",dentro)}
+function ajusta(){if(window.ScrollTrigger)ScrollTrigger.refresh()}
+function abre(){var f=document.createElement("div");f.className="boom";f.setAttribute("aria-hidden","true");f.innerHTML="<b>¡BOOM!</b>";document.body.appendChild(f);setTimeout(function(){f.remove()},900);
+ sec.classList.add("abierto");mide();actual=-1;window.scrollTo({top:arriba()+2,behavior:"instant"});mira();setTimeout(ajusta,100)}
+function cierra(){sec.classList.remove("abierto");document.body.classList.remove("en-fases");ajusta();window.scrollTo({top:sec.getBoundingClientRect().top+scrollY-tope(),behavior:"instant"})}
+$(".boton-trial").addEventListener("click",abre);$(".et-apaga").addEventListener("click",cierra);$(".apaga-trial").addEventListener("click",cierra);
+var ancho=innerWidth;addEventListener("resize",function(){if(innerWidth!==ancho){ancho=innerWidth;mide()}mira()});addEventListener("scroll",mira,{passive:true});mide();
 })();
 </script>
 </body>
