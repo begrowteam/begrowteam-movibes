@@ -847,6 +847,44 @@ button.activar:active{transform:scale(.97)}
 .qg-x .qg-mas{grid-column:2;justify-self:start;margin-top:2px}
 }
 </style>
+<style>/* celular: ojo y video de entrada */
+@media(max-aspect-ratio:1/1){
+.entrada{background:radial-gradient(70vw 34vw at 50% 52%,#e3121b66,#08090a 72%)}
+.entrada img{position:relative;top:2vh}
+}
+@media(max-width:760px){
+.hero{padding-top:calc(63px + 75vw - 34px)}
+.hero-bg{top:63px;bottom:auto;height:75vw}
+.hero-bg video{opacity:1;object-position:50% 50%}
+.hero:after{background:linear-gradient(180deg,rgba(12,13,14,0) calc(63px + 75vw - 90px),var(--bg) calc(63px + 75vw))}
+}
+.menu-cel{display:none}
+@media(max-width:760px){
+.top{flex-wrap:wrap;row-gap:9px;padding-bottom:9px}
+.menu-cel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%}
+.menu-cel>*{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:600 13.5px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;padding:0 6px}
+html{scroll-padding-top:112px}
+.hero{margin-top:-110px;padding-top:calc(110px + 75vw - 34px)}
+.hero-bg{top:110px}
+.hero:after{background:linear-gradient(180deg,rgba(12,13,14,0) calc(110px + 75vw - 90px),var(--bg) calc(110px + 75vw))}
+}
+</style>
+<style>/* embudo que avanza al bajar */
+.fx-g{align-items:start}
+.fx-emb{position:sticky;top:90px}
+.fx-emb button{flex:0 0 auto}
+.fx-g>div:last-child{display:grid;gap:20px}
+.fx-pan{scroll-margin-top:90px;transition:opacity .35s,box-shadow .35s;opacity:.55}
+.fx-pan.act{opacity:1;box-shadow:0 0 0 3px var(--red)}
+@media(max-width:980px){
+.fx-g{display:block}
+.fx-emb{flex-direction:row;gap:6px;z-index:40;top:62px;margin:0 calc(var(--gut)*-1) 14px;padding:8px var(--gut);background:#0c0d0ef2}
+.fx-emb button,.fx-emb button:nth-child(2),.fx-emb button:nth-child(3){width:auto;flex:1 1 0;min-width:0;min-height:52px;padding:6px 4px;clip-path:none;border-radius:12px}
+.fx-emb b{font-size:24px}.fx-emb span{font-size:11px}.fx-emb small{display:none}
+.fx-pan{scroll-margin-top:140px}
+}
+@media(max-width:760px){.fx-emb{top:107px}.fx-pan{scroll-margin-top:190px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol>
@@ -891,6 +929,11 @@ button.activar:active{transform:scale(.97)}
     <a class="lnk" href="#cotizar">Cotizar</a>
     <a class="btn btn-1 btn-sm" href="#elegir">Ir a los packs <svg class="i"><use href="#i-arrow-down"/></svg></a>
   </nav>
+  <nav class="menu-cel" aria-label="Menú">
+    <a href="#comerciales">Comerciales</a>
+    <a href="#cotizar">Cotizar</a>
+    <button type="button" id="cel-agendar">Agendar</button>
+  </nav>
 </header>
 
 <main id="inicio">
@@ -933,7 +976,7 @@ button.activar:active{transform:scale(.97)}
           <button type="button" role="tab" aria-selected="false" data-e="1"><b>MOFU</b><span>2. Confían en ti</span><small>Ya te vieron y dudan</small></button>
           <button type="button" role="tab" aria-selected="false" data-e="2"><b>BOFU</b><span>3. Te compran</span><small>Listos para decidir</small></button>
         </div>
-        <div><div class="fx-pan" id="fx-p0" role="tabpanel"><video data-v="medios/v/c/101.mp4" poster="medios/v/c/101.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“¿Y esto qué es?”</span><span class="q-p" hidden>“¿Quién es esta persona?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Gancho fuerte</i><i>Comercial corto</i><i>Algo que sorprende</i></span><span class="q-p" hidden><i>Tu historia en 10 s</i><i>Una opinión propia</i><i>Un detrás de cámaras</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Tu negocio empieza a sonar en tu zona y en tu sector.</span><span class="q-p" hidden>Tu cara y tu tema se empiezan a asociar.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Llega gente nueva, no solo la que ya te sigue.</span><span class="q-p" hidden>Llegan seguidores nuevos que no te conocían.</span></p></div><div><b>Tu dinero</b><p>Aquí todavía no vendes: llenas la entrada del embudo.</p></div></div><p class="fx-mira">Lo que se mira: alcance y hook rate (cuántos se quedan los primeros segundos).</p></div><div class="fx-pan" id="fx-p1" role="tabpanel" hidden><video data-v="medios/v/c/070.mp4" poster="medios/v/c/070.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“Se ve bien. ¿Será bueno de verdad?”</span><span class="q-p" hidden>“Sabe del tema. ¿Le creo?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Testimonios reales</i><i>Cómo se hace</i><i>Preguntas frecuentes</i></span><span class="q-p" hidden><i>Casos que viviste</i><i>Enseñas algo útil</i><i>Respondes dudas</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Te ven como una opción seria frente a otras.</span><span class="q-p" hidden>Pasas de ser una cara a ser una referencia.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Guardan, comentan y te escriben preguntando.</span><span class="q-p" hidden>Te comentan, te comparten y vuelven.</span></p></div><div><b>Tu dinero</b><p><span class="q-n">Menos “lo voy a pensar”: llegan con la duda resuelta.</span><span class="q-p" hidden>Aparecen propuestas: alianzas, charlas, clientes.</span></p></div></div><p class="fx-mira">Lo que se mira: retención, guardados, compartidos y mensajes.</p></div><div class="fx-pan" id="fx-p2" role="tabpanel" hidden><video data-v="medios/v/c/060.mp4" poster="medios/v/c/060.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“Lo quiero. ¿Cómo lo pido?”</span><span class="q-p" hidden>“Quiero que me ayude. ¿Cómo hago?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Oferta clara</i><i>Precio y cupo</i><i>Botón o mensaje</i></span><span class="q-p" hidden><i>Tu servicio o producto</i><i>Cómo trabajar contigo</i><i>Fecha o cupo</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Te recuerdan cuando llega el momento de comprar.</span><span class="q-p" hidden>Tu nombre es el primero que se les ocurre.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Escriben, reservan o compran.</span><span class="q-p" hidden>Reservan, se inscriben o te contratan.</span></p></div><div><b>Tu dinero</b><p>Aquí entra la plata: cada pieza pide una acción concreta.</p></div></div><p class="fx-mira">Lo que se mira: clics, mensajes y ventas.</p></div></div>
+        <div><div class="fx-pan" id="fx-p0" role="tabpanel"><video data-v="medios/v/c/101.mp4" poster="medios/v/c/101.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“¿Y esto qué es?”</span><span class="q-p" hidden>“¿Quién es esta persona?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Gancho fuerte</i><i>Comercial corto</i><i>Algo que sorprende</i></span><span class="q-p" hidden><i>Tu historia en 10 s</i><i>Una opinión propia</i><i>Un detrás de cámaras</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Tu negocio empieza a sonar en tu zona y en tu sector.</span><span class="q-p" hidden>Tu cara y tu tema se empiezan a asociar.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Llega gente nueva, no solo la que ya te sigue.</span><span class="q-p" hidden>Llegan seguidores nuevos que no te conocían.</span></p></div><div><b>Tu dinero</b><p>Aquí todavía no vendes: llenas la entrada del embudo.</p></div></div><p class="fx-mira">Lo que se mira: alcance y hook rate (cuántos se quedan los primeros segundos).</p></div><div class="fx-pan" id="fx-p1" role="tabpanel"><video data-v="medios/v/c/070.mp4" poster="medios/v/c/070.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“Se ve bien. ¿Será bueno de verdad?”</span><span class="q-p" hidden>“Sabe del tema. ¿Le creo?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Testimonios reales</i><i>Cómo se hace</i><i>Preguntas frecuentes</i></span><span class="q-p" hidden><i>Casos que viviste</i><i>Enseñas algo útil</i><i>Respondes dudas</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Te ven como una opción seria frente a otras.</span><span class="q-p" hidden>Pasas de ser una cara a ser una referencia.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Guardan, comentan y te escriben preguntando.</span><span class="q-p" hidden>Te comentan, te comparten y vuelven.</span></p></div><div><b>Tu dinero</b><p><span class="q-n">Menos “lo voy a pensar”: llegan con la duda resuelta.</span><span class="q-p" hidden>Aparecen propuestas: alianzas, charlas, clientes.</span></p></div></div><p class="fx-mira">Lo que se mira: retención, guardados, compartidos y mensajes.</p></div><div class="fx-pan" id="fx-p2" role="tabpanel"><video data-v="medios/v/c/060.mp4" poster="medios/v/c/060.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h4 style="margin-top:0">Lo que piensa la persona</h4><p class="fx-dice"><span class="q-n">“Lo quiero. ¿Cómo lo pido?”</span><span class="q-p" hidden>“Quiero que me ayude. ¿Cómo hago?”</span></p><h4>Lo que publicas</h4><div class="fx-pub"><span class="q-n"><i>Oferta clara</i><i>Precio y cupo</i><i>Botón o mensaje</i></span><span class="q-p" hidden><i>Tu servicio o producto</i><i>Cómo trabajar contigo</i><i>Fecha o cupo</i></span></div></div><div class="fx-gana"><div><b>Tu marca</b><p><span class="q-n">Te recuerdan cuando llega el momento de comprar.</span><span class="q-p" hidden>Tu nombre es el primero que se les ocurre.</span></p></div><div><b><span class="q-n">Tus clientes</span><span class="q-p" hidden>Tu comunidad</span></b><p><span class="q-n">Escriben, reservan o compran.</span><span class="q-p" hidden>Reservan, se inscriben o te contratan.</span></p></div><div><b>Tu dinero</b><p>Aquí entra la plata: cada pieza pide una acción concreta.</p></div></div><p class="fx-mira">Lo que se mira: clics, mensajes y ventas.</p></div></div>
       </div>
       <div class="fx-calc">
         <h3>¿Cuánto es eso en plata?</h3>
@@ -1838,6 +1881,7 @@ $("#p-x").addEventListener("click",cierra);velo.addEventListener("click",cierra)
 document.addEventListener("keydown",function(e){if(!panel.classList.contains("on"))return;if(e.key==="Escape")cierra();
   if(e.key==="Tab"){var f=$$("button,input,textarea,a[href]",panel).filter(function(x){return !x.disabled&&x.offsetParent&&getComputedStyle(x).visibility!=="hidden"});if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}});
 $("#p-enviar").addEventListener("click",function(){enviar(msgPanel())});
+$("#cel-agendar").addEventListener("click",function(){abre(packActual()||null)});
 $("#dk-main").addEventListener("click",function(){var k=packActual();if(k)abre(k);else $("#elegir").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".reservar");if(b)abre(b.dataset.pack)});
 var enFranja=[];
@@ -1956,12 +2000,12 @@ redes("300");
 <script>
 (function(){
   var f=document.querySelector(".fx");if(!f)return;
-  var tabs=[].slice.call(f.querySelectorAll("[data-e]")),auto=null,act=0,tocado=false;
-  function ver(k){act=k;tabs.forEach(function(b,i){b.setAttribute("aria-selected",i===k?"true":"false");document.getElementById("fx-p"+i).hidden=i!==k});
-    if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches)gsap.fromTo("#fx-p"+k+" > *",{y:14,opacity:0},{y:0,opacity:1,duration:.45,stagger:.08,overwrite:true})}
-  tabs.forEach(function(b,i){b.addEventListener("click",function(){tocado=true;clearInterval(auto);ver(i)})});
-  if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(function(e){clearInterval(auto);if(e[0].isIntersecting&&!tocado)auto=setInterval(function(){ver((act+1)%3)},6000)},{threshold:.4}).observe(f.querySelector(".fx-g"));
-  f.querySelector(".fx-g").addEventListener("pointerdown",function(){tocado=true;clearInterval(auto)});
+  var tabs=[].slice.call(f.querySelectorAll("[data-e]")),pans=[].slice.call(f.querySelectorAll(".fx-pan")),act=-1,espera=false;
+  function ver(k){if(k===act)return;act=k;tabs.forEach(function(b,i){b.setAttribute("aria-selected",i===k?"true":"false")});pans.forEach(function(x,i){x.classList.toggle("act",i===k)})}
+  function mirar(){espera=false;var k=0;pans.forEach(function(x,i){if(x.getBoundingClientRect().top<innerHeight*.55)k=i});ver(k)}
+  addEventListener("scroll",function(){if(!espera){espera=true;requestAnimationFrame(mirar)}},{passive:true});
+  tabs.forEach(function(b,i){b.addEventListener("click",function(){pans[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})});
+  mirar();
   [].forEach.call(f.querySelectorAll("[data-q]"),function(b){b.addEventListener("click",function(){
     var p=b.getAttribute("data-q")==="p";
     [].forEach.call(f.querySelectorAll("[data-q]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
@@ -1986,6 +2030,19 @@ function marca(){var m=c.getBoundingClientRect().left+c.clientWidth/2,n=0,min=1e
 c.addEventListener("scroll",marca,{passive:true});
 function inicio(){if(window.innerWidth<=860){c.scrollLeft=pos(1)}marca()}
 window.addEventListener("load",inicio);inicio()})();
+</script>
+<script>
+(function(){
+  var sw=document.getElementById("sw"),fono=document.querySelector(".fono");
+  if(sw&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();if(sw.getAttribute("aria-checked")!=="true")sw.click()}},{threshold:1});io.observe(sw)}
+  if(!fono)return;
+  var vista="perfil",manual=false,espera=false,b=[].slice.call(fono.querySelectorAll("[data-ig]"));
+  b.forEach(function(x){x.addEventListener("click",function(e){if(e.isTrusted)manual=true})});
+  function mirar(){espera=false;if(manual)return;var r=fono.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var v=r.top+r.height/2>innerHeight*.45?"prueba":"perfil";
+    if(v!==vista){vista=v;fono.querySelector('[data-ig="'+v+'"]').click()}}
+  addEventListener("scroll",function(){if(!espera){espera=true;requestAnimationFrame(mirar)}},{passive:true});
+})();
 </script>
 </body>
 </html>
