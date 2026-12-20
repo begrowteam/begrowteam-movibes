@@ -892,22 +892,19 @@ section.inm,#ruta,#problema,#flujo,#ramas,#sistema,.fx-calc,.fx-gana,#packs .mtx
 </style>
 <style>/* corta: boton gigante del System Trial */
 #trial{position:relative}
-#trial:not(.abierto)>.wrap,#trial:not(.abierto)>:not(.boton-trial):not(.boom){display:none!important}
+#trial:not(.abierto)>.wrap,#trial:not(.abierto)>:not(.boton-trial){display:none!important}
 #trial>.wrap>.cap{display:none}
 .boton-trial{display:block;width:min(900px,calc(100% - 32px));margin:0 auto;padding:clamp(48px,9vw,96px) 20px;border-radius:32px;cursor:pointer;color:#efe9dd;text-align:center;
  background:linear-gradient(120deg,#e3121b2e,#ff6a1a24);border:2px solid #ff6a1a99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:btLate 1.6s ease-in-out infinite}
-.boton-trial small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+.boton-trial small{display:block;font:600 clamp(14px,2vw,19px)/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance;opacity:.9;margin-bottom:18px}
 .boton-trial b{display:block;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,10vw,108px);line-height:1.02}
 .boton-trial span{display:inline-block;margin-top:18px;font:600 15px Inter,sans-serif;opacity:.85}
 #trial.abierto .boton-trial{display:none}
 .apaga-trial{display:block;margin:36px auto 0;padding:16px 28px;border-radius:99px;background:transparent;color:#efe9dd;border:1px solid #efe9dd66;font:600 15px Inter,sans-serif;cursor:pointer}
 #trial.abierto>.wrap{animation:btEntra .9s cubic-bezier(.16,1.3,.3,1) both}
-.boom{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle,#fff 0,#ff6a1a 22%,#e3121b 45%,transparent 70%);animation:btBoom .85s ease-out forwards}
-.boom b{font-family:Anton,sans-serif;font-weight:400;color:#fff;font-size:clamp(70px,20vw,220px);text-shadow:0 6px 30px #0008}
 @keyframes btLate{0%,100%{opacity:.55;box-shadow:0 0 0 0 #ff6a1a00;transform:scale(1)}50%{opacity:1;box-shadow:0 0 60px 6px #ff6a1a66;transform:scale(1.015)}}
 @keyframes btEntra{from{opacity:0;transform:scale(.86) translateY(60px)}to{opacity:1;transform:none}}
-@keyframes btBoom{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.7)}}
-@media(prefers-reduced-motion:reduce){.boton-trial,#trial.abierto>.wrap{animation:none}.boom{display:none}}
+@media(prefers-reduced-motion:reduce){.boton-trial,#trial.abierto>.wrap{animation:none}}
 </style>
 </head>
 <body>
@@ -1151,7 +1148,7 @@ section.inm,#ruta,#problema,#flujo,#ramas,#sistema,.fx-calc,.fx-gana,#packs .mtx
 </section>
 
 <section class="sec" id="trial" data-cap="05 · Sistema Trial">
-<button type="button" class="boton-trial"><small>Multiplica tu comercial</small><b>Activa el<br>System Trial</b><span>Toca para encenderlo</span></button>
+<button type="button" class="boton-trial"><small>Multiplica tus visualizaciones con este sistema</small><b>Activa el<br>System Trial</b><span>Toca para encenderlo</span></button>
   <div class="wrap">
     <div class="cap"><span class="mono">Capítulo 05</span><i></i><span class="mono">Sistema Trial</span></div>
     <h2 class="sec-title" data-r>Enciende<br>el Trial</h2>
@@ -2075,8 +2072,7 @@ window.addEventListener("load",inicio);inicio()})();
 function on(){return sw.getAttribute("aria-checked")==="true"}
 function ajusta(){window.dispatchEvent(new Event("resize"));if(window.ScrollTrigger)ScrollTrigger.refresh()}
 function ir(){window.scrollTo(0,sec.getBoundingClientRect().top+window.scrollY-(innerWidth<=760?108:70))}
-function abre(){var f=document.createElement("div");f.className="boom";f.setAttribute("aria-hidden","true");f.innerHTML="<b>¡BOOM!</b>";document.body.appendChild(f);setTimeout(function(){f.remove()},900);
- sec.classList.add("abierto");if(window.gsap)gsap.set(sec.querySelectorAll("[data-r]"),{opacity:1,y:0});ir();if(!on())sw.click();setTimeout(ajusta,950)}
+function abre(){sec.classList.add("abierto");if(window.gsap)gsap.set(sec.querySelectorAll("[data-r]"),{opacity:1,y:0});ir();if(!on())sw.click();setTimeout(ajusta,950)}
 function cierra(){if(!sec.classList.contains("abierto"))return;sec.classList.remove("abierto");if(on())sw.click();ajusta();ir()}
 b.addEventListener("click",abre);
 sec.querySelector(".apaga-trial").addEventListener("click",cierra);
